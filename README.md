@@ -1,20 +1,29 @@
-# 🍕 Pizzería Mamma Mia! - Hito 4
+#  Pizzería Mamma Mia! - Hito 5: React Router
 
-Este proyecto corresponde al **Hito 4** del curso uso de React. En esta etapa, el enfoque principal fue el consumo de datos desde una API interna para mostrar el detalle de una pizza específica.
+ En este hito, se implementó el sistema de rutas para permitir la navegación entre las distintas secciones sin recargar el navegador.
 
-## Funcionalidades implementadas
+##  Funcionalidades Implementadas
 
-- **Consumo de API**: Implementación de `fetch` dentro de un hook `useEffect` para obtener los datos de la pizza `p001` desde el backend local.
-- **Renderizado Dinámico**: Visualización de descripción, precio e ingredientes de forma dinámica.
-- **Manejo de Errores**: Se implementó una solución para imágenes con URLs rotas (Firebase 412), utilizando una imagen local de respaldo (`src/img/napolitana.jpg`).
-- **Diseño Responsivo**: Ajustes de estilos con Bootstrap y CSS personalizado para una mejor legibilidad en la lista de ingredientes.
+- **Navegación Dinámica**: Implementación de `react-router-dom` para gestionar las vistas.
+- **Rutas Configuradas**:
+  - `Home (/)`: Visualización de todas las pizzas disponibles.
+  - `Register (/register)`: Formulario de registro de nuevos usuarios.
+  - `Login (/login)`: Formulario de acceso.
+  - `Carrito (/cart)`: Gestión de productos seleccionados.
+  - `Perfil (/profile)`: Información del usuario (Email estático y cierre de sesión).
+  - `Pizza Detalle (/pizza/p001)`: Vista detallada de una pizza específica consumiendo la API.
+- **Manejo de Errores 404**: Página personalizada para rutas no existentes con enlace de retorno al inicio.
+- **Navegación Fluida**: Uso de componentes `<Link>` en el Navbar
 
-## Tecnologías utilizadas
 
-- **React** (Vite)
-- **Bootstrap** (Diseño y Grilla)
-- **CSS** (Estilos personalizados)
-- **JavaScript**
+## 🛠️ Tecnologías Utilizadas
+
+- **React** 
+- **React Router DOM** 
+- **Bootstrap** 
+- **Fetch API** 
+
+
 
 ## Estudiante
 - Jesus Gonzalez
