@@ -7,7 +7,7 @@ const Header = () => {
         backgroundSize: 'cover',
         backgroundPosition: 'center'
       }}>
-      <h1 className="display-4 fw-bold">¡Pizzería Mamma Mia!</h1>
+      <h1 className="display-4 fw-bold text-white">¡Pizzería Mamma Mia!</h1>
       <p className="lead">¡Tenemos las mejores pizzas que podrás encontrar!</p>
       <hr className="my-2 w-50 border-light" />
     </header>

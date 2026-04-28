@@ -1,19 +1,16 @@
-import { useEffect, useState } from "react"; // 1. Se Importa hooks 
-import Header from "./Header";
-import CardPizza from "./CardPizza";
+import { useEffect, useState } from "react";
+import Header from "../components/Header";
+import CardPizza from "../components/CardPizza";
 
 const Home = () => {
-  // 2. Se Crea el estado para las pizzas (inicia como array vacío) 
   const [pizzas, setPizzas] = useState([]);
 
-  // 3. Función para consumir la API del backend 
   const getPizzas = async () => {
     const response = await fetch("http://localhost:5000/api/pizzas");
     const data = await response.json();
-    setPizzas(data); // Se Guarda el resultado en el estado 
+    setPizzas(data);
   };
 
-  // 4. useEffect para ejecutar la consulta al montar el componente 
   useEffect(() => {
     getPizzas();
   }, []);
@@ -21,9 +18,9 @@ const Home = () => {
   return (
     <>
       <Header />
-      <div className="container my-5">
+      {/* El container es vital para el orden visual */}
+      <div className="container my-5"> 
         <div className="row">
-          {/* 5. Renderización dinámica usando el estado 'pizzas */}
           {pizzas.map((pizza) => (
             <div className="col-12 col-md-4 mb-4" key={pizza.id}>
               <CardPizza
@@ -31,7 +28,7 @@ const Home = () => {
                 price={pizza.price}
                 ingredients={pizza.ingredients}
                 img={pizza.img}
-                desc={pizza.desc} 
+                desc={pizza.desc}
               />
             </div>
           ))}

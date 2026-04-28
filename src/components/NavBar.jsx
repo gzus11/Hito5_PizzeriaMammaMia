@@ -1,28 +1,33 @@
+import { Link } from "react-router-dom";
+
 const Navbar = () => {
   const total = 25000;
   const token = false;
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark text-white">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark w-100">
       <div className="container">
-        <a className="navbar-brand" href="#">Pizzería Mamma Mia!</a>
-        <div className="navbar-nav me-auto">
-          <button className="btn btn-outline-light btn-sm mx-1">🍕 Home</button>
-          {/* Aquí usarás lógica de JS para mostrar botones según el token */}
+        <Link className="navbar-brand text-white" to="/">🍕 Pizzería Mamma Mia!</Link>
+        
+        <div className="d-flex align-items-center gap-2">
+          <Link to="/" className="btn btn-outline-light btn-sm text-white">🏠 Home</Link>
+          
           {token ? (
             <>
-              <button className="btn btn-outline-light btn-sm mx-1">🔓 Profile</button>
-              <button className="btn btn-outline-light btn-sm mx-1">🔒 Logout</button>
+              <Link to="/profile" className="btn btn-outline-light btn-sm text-white">🔓 Profile</Link>
+              <button className="btn btn-outline-light btn-sm text-white">🔒 Logout</button>
             </>
           ) : (
             <>
-              <button className="btn btn-outline-light btn-sm mx-1">🔐 Login</button>
-              <button className="btn btn-outline-light btn-sm mx-1">🔐 Register</button>
+              <Link to="/login" className="btn btn-outline-light btn-sm text-white">🔐 Login</Link>
+              <Link to="/register" className="btn btn-outline-light btn-sm text-white">🔐 Register</Link>
             </>
           )}
-        </div>
-        <div className="navbar-text">
-          <button className="btn btn-outline-info btn-sm">🛒 Total: ${total.toLocaleString('es-CL')}</button>
+
+          {/* Requerimiento Hito 5: Redirige a /cart */}
+          <Link to="/cart" className="btn btn-outline-info btn-sm fw-bold">
+            🛒 Total: ${total.toLocaleString()}
+          </Link>
         </div>
       </div>
     </nav>
