@@ -1,33 +1,53 @@
+import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { CartContext } from "../context/CartContext";
 
 const Navbar = () => {
-  const total = 25000;
-  const token = false;
+  const { totalAmount } = useContext(CartContext);
+
+  // Cambia a 'false' para ver Login/Register
+  const token = true; 
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark w-100">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
       <div className="container">
-        <Link className="navbar-brand text-white" to="/">🍕 Pizzería Mamma Mia!</Link>
-        
-        <div className="d-flex align-items-center gap-2">
-          <Link to="/" className="btn btn-outline-light btn-sm text-white">🏠 Home</Link>
-          
-          {token ? (
-            <>
-              <Link to="/profile" className="btn btn-outline-light btn-sm text-white">🔓 Profile</Link>
-              <button className="btn btn-outline-light btn-sm text-white">🔒 Logout</button>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="btn btn-outline-light btn-sm text-white">🔐 Login</Link>
-              <Link to="/register" className="btn btn-outline-light btn-sm text-white">🔐 Register</Link>
-            </>
-          )}
+               
+        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-          {/* Requerimiento Hito 5: Redirige a /cart */}
-          <Link to="/cart" className="btn btn-outline-info btn-sm fw-bold">
-            🛒 Total: ${total.toLocaleString()}
-          </Link>
+        <div className="collapse navbar-collapse" id="navbarNav">
+          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+            <li className="nav-item">
+              <Link className="nav-link text-white border border-secondary rounded mx-1" to="/">🍕 Home</Link>
+            </li>
+
+            {token ? (
+              <>
+                <li className="nav-item">
+                  <Link className="nav-link text-white border border-secondary rounded mx-1" to="/profile">🔓 Profile</Link>
+                </li>
+                <li className="nav-item">
+                  <button className="nav-link text-white border border-secondary rounded mx-1 bg-transparent border-0">🔒 Logout</button>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="nav-item">
+                  <Link className="nav-link text-white border border-secondary rounded mx-1" to="/login">🔐 Login</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link text-white border border-secondary rounded mx-1" to="/register">🔐 Register</Link>
+                </li>
+              </>
+            )}
+          </ul>
+
+          <div className="d-flex">
+            <Link to="/cart" className="btn btn-outline-info text-info border-info fw-bold">
+              🛒 Total: ${totalAmount.toLocaleString("es-CL")}
+            </Link>
+          </div>
         </div>
       </div>
     </nav>

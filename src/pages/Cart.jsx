@@ -1,33 +1,32 @@
-import { useState } from "react";
-import { pizzaCart } from "../pizzas";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const Cart = () => {
-  const [cart, setCart] = useState(pizzaCart); // useState para el carrito 
-
-  const updateCount = (id, step) => {
-    setCart(cart.map(item => 
-      item.id === id ? { ...item, count: item.count + step } : item
-    ).filter(item => item.count > 0)); // Elimina si la cantidad es 0 
-  };
-
-  const total = cart.reduce((acc, item) => acc + (item.price * item.count), 0); // Cálculo del total 
+  // Consumo del Cart Context para mostrar productos (Requerimiento 4) [cite: 14, 19]
+  const { cart, updateCount, totalAmount } = useContext(CartContext);
 
   return (
-    <div className="container mt-5 p-4 bg-white rounded shadow-sm" style={{ maxWidth: "800px" }}>
-      <h3 className="mb-4">Detalles del pedido:</h3>
+    <div className="container mt-5">
+      <h2>Carrito de compras</h2>
       {cart.map((item) => (
-        <div key={item.id} className="d-flex align-items-center py-3 border-bottom">
-          <img src={item.img} alt={item.name} style={{ width: "80px" }} className="rounded" />
-          <h6 className="flex-grow-1 ms-3 text-capitalize">{item.name}</h6>
-          <p className="mb-0 me-3 fw-bold">${(item.price * item.count).toLocaleString('es-CL')}</p>
-          <button className="btn btn-outline-danger btn-sm px-3" onClick={() => updateCount(item.id, -1)}>-</button>
-          <span className="mx-3 fw-bold">{item.count}</span>
-          <button className="btn btn-outline-primary btn-sm px-3" onClick={() => updateCount(item.id, 1)}>+</button>
+        <div key={item.id} className="d-flex justify-content-between align-items-center py-3 border-bottom">
+          <div className="d-flex align-items-center">
+            <img src={item.img} width="60" alt={item.name} />
+            <h5 className="ms-3 text-capitalize">{item.name}</h5>
+          </div>
+          <div>
+            <span className="me-3">${(item.price * item.count).toLocaleString()}</span>
+            {/* Permite agregar y eliminar productos (Requerimiento 4) [cite: 20] */}
+            <button className="btn btn-outline-danger btn-sm" onClick={() => updateCount(item.id, -1)}>-</button>
+            <span className="mx-2">{item.count}</span>
+            <button className="btn btn-outline-primary btn-sm" onClick={() => updateCount(item.id, 1)}>+</button>
+          </div>
         </div>
       ))}
-      <div className="mt-4 pt-3 border-top">
-        <h4 className="fw-bold">Total: ${total.toLocaleString('es-CL')}</h4>
-        <button className="btn btn-dark w-100 mt-3 py-2 shadow">Pagar</button>
+      {/* El total debe ser calculado y mostrado (Requerimiento 5)  */}
+      <h3 className="mt-4 text-end">Total: ${totalAmount.toLocaleString()}</h3>
+      <div className="text-end">
+        <button className="btn btn-dark mt-2">Pagar 💳</button>
       </div>
     </div>
   );

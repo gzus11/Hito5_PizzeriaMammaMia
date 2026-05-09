@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
+import Header from "./components/Header";
 // Importaciones desde la nueva carpeta pages
 import Home from "./pages/Home";
 import Register from "./pages/Register";
@@ -17,6 +17,7 @@ import './App.css';
 function App() {
   return (
     <div className="d-flex flex-column min-vh-100">
+      <Header />
       <Navbar />
       <main className="flex-grow-1">
         <Routes>
